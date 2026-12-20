@@ -7,27 +7,35 @@ import Micas from './Micas';
 import Cargadores from './Cargadores';
 import Audifonos from './Audifonos';
 import Footer from './Footer';
+import { CART_KEY, agregarAlCarrito, leerCarrito } from './cart';
 
 
 function MainPageComp() {
 
 
-    const [cartItemsState, setCartItemsState] = useState(localStorage.getItem("Cart")?JSON.parse(localStorage.getItem("Cart")).length:0);
-    
-  
-    const updateCart = () => setCartItemsState(cartItemsState+1)
+    // El carrito vive en el estado para que el contador, la lista y el total
+    // se vuelvan a pintar en cada clic, también al sumar un producto repetido.
+    const [cart, setCart] = useState(() => leerCarrito());
+
+    const addToCart = (product) => {
+      setCart((actual) => {
+        const nuevo = agregarAlCarrito(actual, product);
+        localStorage.setItem(CART_KEY, JSON.stringify(nuevo));
+        return nuevo;
+      });
+    };
 
   
   
     return (
 
     <div>
-    <MainHeader cartItemsState={cartItemsState} updateCart={updateCart} />
+    <MainHeader cartItems={cart} />
     <Caroussel />
-    <Fundas updateCart={updateCart}  />
-    <Micas updateCart={updateCart}  />
-    <Cargadores updateCart={updateCart}/>
-    <Audifonos updateCart={updateCart}/>
+    <Fundas addToCart={addToCart} />
+    <Micas addToCart={addToCart} />
+    <Cargadores addToCart={addToCart} />
+    <Audifonos addToCart={addToCart} />
     <Footer />
     </div>
     );
