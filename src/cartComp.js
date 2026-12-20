@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { totalCarrito } from './cart';
 
-function MyCartComp({cartItemsState, updateCart}) {
+function MyCartComp({cartItems}) {
 
   const [isCartVisible, setIsCartVisible] = useState(false);
 
@@ -31,14 +32,6 @@ function MyCartComp({cartItemsState, updateCart}) {
   }
 
 
-  const cartItems = localStorage.getItem("Cart")? JSON.parse(localStorage.getItem("Cart")):[];
-  let TotalCart=0;
-
-  const TotalCartcal= ()=>{ for (let i = 0; i < cartItems.length; i++) {
-    TotalCart = TotalCart + (cartItems[i].Cant * cartItems[i].Precio)
-  }
-  return TotalCart;
-  }
 
 
 
@@ -85,7 +78,7 @@ function MyCartComp({cartItemsState, updateCart}) {
         </g>
       </svg>
 
-      <span  style={cartCountStyles}>{cartItemsState}</span> 
+      <span  style={cartCountStyles}>{cartItems.length}</span> 
 
       </div>
 
@@ -104,7 +97,7 @@ function MyCartComp({cartItemsState, updateCart}) {
             ))}
           </ol>
 
-        <p>Total: ${TotalCartcal()}</p>
+        <p>Total: ${totalCarrito(cartItems)}</p>
         </div>
       )}
        

@@ -1,7 +1,7 @@
 import React from 'react';
 import MyCartComp from './cartComp';
 
-function MainHeader({cartItemsState, updateCart}) {
+function MainHeader({cartItems}) {
 
     const headerStyles = {
     position: 'fixed',
@@ -107,7 +107,7 @@ function MainHeader({cartItemsState, updateCart}) {
           
 
           <div style={cartContainerStyles}>
-            <MyCartComp cartItemsState ={cartItemsState} updateCart={updateCart} />
+            <MyCartComp cartItems={cartItems} />
           </div>
         </div>
       </header>

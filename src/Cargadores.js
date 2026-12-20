@@ -3,7 +3,7 @@ import i0 from './images/fundas/32.jpeg';
 import i1 from './images/fundas/515.jpeg';
 import i2 from './images/fundas/12.jpeg';
 
-function Cargadores({updateCart}) {
+function Cargadores({addToCart}) {
 
     const buttonStyles = {
       backgroundColor: '#25D366',
@@ -48,39 +48,7 @@ function Cargadores({updateCart}) {
     fontSize: "clamp(2rem, 2vw, 3rem)",
     fontFamily: "sans-serif"
   };
-  const addToCartConst = (product) => {
-
-        
-        
-
-    const fullCart = (localStorage.getItem('Cart'))? JSON.parse(localStorage.getItem('Cart')):[];
-
-
-    const cart = localStorage.getItem("Cart");
-    const cartItem = {item:product.name, IdItem:product.id, Cant:1, Precio:product.price};
-    
-    if (localStorage.getItem('Cart')) {
-
-      let match= false;
-      for (let i = 0; i < JSON.parse(cart).length; i++) {
-        if (JSON.parse(cart)[i].IdItem === product.id) {
-          cartItem.Cant=JSON.parse(cart)[0].Cant;
-          fullCart[i].Cant++;
-          match=true;
-        }
-      }
-      if (!match) {
-        console.log(match);
-      fullCart.push(cartItem); updateCart();
-      }
-    }
-    else{
-      fullCart.push(cartItem); updateCart();
-    }
-    
-
-    localStorage.setItem("Cart", JSON.stringify(fullCart) );
-  }
+  const addToCartConst = (product) => addToCart(product);
   return (
     <div style={divS} id='cargadores'>
       <h2 style={tittlesS}>Cargadores</h2>
